@@ -1,0 +1,109 @@
+/*
+ * QuickBite Canteen System Custom Styles
+ * This file extends the styling provided in base.html and Bootstrap.
+ */
+
+/* ============================
+   1. CSS Variables (Defined for use across HTML/CSS)
+   ============================ */
+:root {
+    --primary-color: #1a5490; /* SJCET Blue */
+    --secondary-color: #f39c12; /* Accent Gold/Orange */
+    --success-color: #27ae60;
+    --danger-color: #e74c3c;
+    --info-color: #3498db;
+    --warning-color: #f1c40f;
+}
+
+/* ============================
+   2. Card and General Component Styles
+   ============================ */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    overflow: hidden;
+    height: 100%; /* Important for equal height in grid layouts */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-color), #2c3e50);
+    color: white;
+    font-weight: bold;
+    border: none;
+}
+
+/* ============================
+   3. Dashboard & Statistics Styles
+   ============================ */
+.stat-card {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+    cursor: default;
+    height: 100%;
+    color: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.stat-card i {
+    font-size: 3rem;
+    opacity: 0.8;
+}
+
+.stat-card h3 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+
+/* ============================
+   4. Status Badges
+   ============================ */
+.status-received {
+    background-color: var(--info-color); 
+}
+
+.status-preparing {
+    background-color: var(--secondary-color); 
+}
+
+.status-finished {
+    background-color: var(--success-color); 
+}
+
+.status-delivered {
+    background-color: #2ecc71; 
+}
+
+/* ============================
+   5. Form and Table Styles
+   ============================ */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    box-shadow: none !important;
+}
+
+.table thead {
+    background: var(--primary-color);
+    color: white;
+}
+
+.badge {
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+}

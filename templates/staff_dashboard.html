@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-main">
+    <div class="page-header">
+        <h1><i class="fas fa-concierge-bell"></i> Staff Dashboard</h1>
+        <p class="text-muted mb-0">Welcome, {{ session.name }}! Managing **{{ session.get('canteen_store') or 'Your Store' }}** operations.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <a href="{{ url_for('staff_orders') }}" class="text-decoration-none">
+                <div class="stat-card" style="background: linear-gradient(135deg, #e74c3c, #c0392b);">
+                    <div class="row align-items-center">
+                        <div class="col-4 text-center"><i class="fas fa-clock"></i></div>
+                        <div class="col-8">
+                            <h3>{{ pending_orders }}</h3>
+                            <p class="mb-0">Pending Orders</p>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card" style="background: linear-gradient(135deg, #27ae60, #229954);">
+                <div class="row align-items-center">
+                    <div class="col-4 text-center"><i class="fas fa-clipboard-check"></i></div>
+                    <div class="col-8">
+                        <h3>{{ total_orders }}</h3>
+                        <p class="mb-0">Total Orders Handled</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mb-4" style="color: var(--primary-color);">Quick Actions</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <a href="{{ url_for('staff_orders') }}" class="text-decoration-none">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="fas fa-cash-register" style="font-size: 3rem; color: var(--primary-color) !important;"></i>
+                        <h5 class="mt-3">Manage Orders</h5>
+                        <p class="text-muted">Process incoming orders and update their status.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a href="{{ url_for('staff_add_food') }}" class="text-decoration-none">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <i class="fas fa-hamburger" style="font-size: 3rem; color: var(--secondary-color) !important;"></i>
+                        <h5 class="mt-3">Update Menu</h5>
+                        <p class="text-muted">Add new items or update prices for your store.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

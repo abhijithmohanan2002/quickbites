@@ -1,0 +1,501 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - QuickBite{% endblock %}
+
+{% block content %}
+
+<!-- Spacer for any fixed elements from base template -->
+<div style="height: 20px;"></div>
+
+<div class="container-main">
+    <!-- Hero Section -->
+    <section class="hero-section text-center py-5 mb-5 position-relative overflow-hidden">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content">
+            <div class="mb-4 animate-float">
+                <img src="https://sjcetpalai.ac.in/wp-content/uploads/2024/07/MAIN-HEADING-NEW-AUTONOMOUS-2024-WEBSITE-PNG.png" 
+                     alt="SJCET Palai Logo" 
+                     class="hero-logo">
+            </div>
+            <h1 class="hero-title mb-3">Welcome to <span class="brand-accent">QuickBite</span></h1>
+            <p class="hero-subtitle text-muted mb-3">St. Joseph's College of Engineering and Technology, Palai (Autonomous)</p>
+            <p class="hero-description mb-4">Order delicious food from your campus canteen without waiting in queues!</p>
+            
+            <!-- Authentication Buttons -->
+            {% if not session.user_id %}
+            <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap">
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-5 py-3">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg px-5 py-3">
+                    <i class="fas fa-user-plus me-2"></i>Register
+                </a>
+            </div>
+            {% else %}
+            <div class="hero-buttons d-flex justify-content-center gap-3 flex-wrap">
+                {% if session.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary btn-lg px-5 py-3">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                {% elif session.role == 'staff' %}
+                    <a href="{{ url_for('staff_dashboard') }}" class="btn btn-primary btn-lg px-5 py-3">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('order_food') }}" class="btn btn-success btn-lg px-5 py-3">
+                        <i class="fas fa-shopping-cart me-2"></i>Order Food Now
+                    </a>
+                    <a href="{{ url_for('user_dashboard') }}" class="btn btn-secondary btn-lg px-5 py-3">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="hero-particles">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+        </div>
+    </section>
+
+    <!-- Divider -->
+    <hr class="section-divider my-5">
+
+    <!-- Features Section -->
+    <section class="features-section mt-5">
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 text-center animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title mt-3">Quick Ordering</h3>
+                        <p class="feature-description text-muted">
+                            Place your order in seconds and skip the long queues at the canteen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 text-center animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3 class="feature-title mt-3">Multiple Stores</h3>
+                        <p class="feature-description text-muted">
+                            Choose from various food stores offering different cuisines and delicacies.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card feature-card h-100 text-center animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="card-body p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3 class="feature-title mt-3">Real-time Updates</h3>
+                        <p class="feature-description text-muted">
+                            Get notified when your order is being prepared and ready for pickup.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<style>
+    /* CSS Variables for McDonald's Theme - Red and Yellow Colors with Pattern Accents */
+    :root {
+        --primary-color: #DA291C; /* McDonald's Red */
+        --secondary-color: #D90000; /* Darker Red */
+        --accent-color: #FFC72C; /* McDonald's Yellow */
+        --dark-yellow: #FFBB00;
+        --glass-bg: rgba(255, 255, 255, 0.9); /* More opaque white for readability */
+        --glass-border: rgba(218, 41, 28, 0.2); /* Subtle red border */
+        --text-dark: #111827;
+        --text-light: #6B7280;
+        --bg-light: #FFF7ED; /* Light cream/yellow tint */
+        --bg-hero: linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 50%, #FFFBEB 100%); /* Light yellow-white gradient */
+        --mcd-pattern: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 199, 44, 0.05) 10px, rgba(255, 199, 44, 0.05) 20px); /* Subtle yellow stripe pattern */
+    }
+
+    body {
+        background-color: var(--bg-light);
+        font-family: 'Orbitron', 'Arial', sans-serif; /* Keep futuristic, but could swap to 'Roboto' for McD feel if desired */
+        background-image: var(--mcd-pattern); /* Apply subtle McD-inspired stripe pattern */
+    }
+
+    /* Hero Section Styles */
+    .hero-section {
+        background: var(--bg-hero), var(--mcd-pattern);
+        border-radius: 30px;
+        color: var(--text-dark);
+        padding: 6rem 2rem;
+        margin: 0 -15px;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        margin-top: 20px;
+        border: 2px solid var(--primary-color);
+    }
+
+    .hero-bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 80%, rgba(218, 41, 28, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 199, 44, 0.3) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .hero-content {
+        max-width: 900px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-logo {
+        max-width: 500px;
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        filter: drop-shadow(0 0 20px rgba(255, 199, 44, 0.4));
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { filter: drop-shadow(0 0 10px rgba(255, 199, 44, 0.3)); }
+        to { filter: drop-shadow(0 0 30px rgba(255, 199, 44, 0.6)); }
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+        font-weight: 900;
+        text-shadow: 0 0 20px rgba(218, 41, 28, 0.3);
+        line-height: 1.1;
+        letter-spacing: 2px;
+        color: var(--text-dark);
+    }
+
+    .brand-accent {
+        color: var(--primary-color);
+        text-shadow: 0 0 15px var(--primary-color);
+    }
+
+    .hero-subtitle {
+        font-size: 1.6rem;
+        color: var(--text-light) !important;
+        font-weight: 300;
+        letter-spacing: 1px;
+    }
+
+    .hero-description {
+        font-size: 1.4rem;
+        color: var(--text-light);
+        font-weight: 400;
+    }
+
+    .hero-buttons .btn {
+        border-radius: 50px;
+        font-weight: 700;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 25px rgba(218, 41, 28, 0.3);
+        border: 2px solid var(--glass-border);
+        backdrop-filter: blur(10px);
+        background: var(--glass-bg);
+        color: var(--text-dark);
+        padding: 1rem 2.5rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-buttons .btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .hero-buttons .btn:hover::before {
+        left: 100%;
+    }
+
+    .hero-buttons .btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 12px 35px rgba(218, 41, 28, 0.4);
+        background: rgba(218, 41, 28, 0.1);
+        color: var(--text-dark);
+    }
+
+    .hero-buttons .btn-primary {
+        background: rgba(218, 41, 28, 0.1);
+        border-color: rgba(218, 41, 28, 0.3);
+        color: var(--primary-color);
+    }
+
+    .hero-buttons .btn-primary:hover {
+        background: rgba(218, 41, 28, 0.2);
+        box-shadow: 0 12px 35px rgba(218, 41, 28, 0.4);
+        color: var(--primary-color);
+    }
+
+    .hero-buttons .btn-secondary {
+        background: rgba(255, 199, 44, 0.2);
+        border-color: rgba(255, 199, 44, 0.3);
+        color: #000;
+    }
+
+    .hero-buttons .btn-secondary:hover {
+        background: rgba(255, 199, 44, 0.3);
+        box-shadow: 0 12px 35px rgba(255, 199, 44, 0.4);
+        color: #000;
+    }
+
+    .hero-buttons .btn-success {
+        background: rgba(255, 199, 44, 0.2);
+        border-color: rgba(255, 199, 44, 0.3);
+        color: #000;
+    }
+
+    .hero-buttons .btn-success:hover {
+        background: rgba(255, 199, 44, 0.3);
+        box-shadow: 0 12px 35px rgba(255, 199, 44, 0.4);
+        color: #000;
+    }
+
+    /* Particles */
+    .hero-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--accent-color);
+        border-radius: 50%;
+        animation: float 6s infinite linear;
+    }
+
+    .particle-1 {
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+
+    .particle-2 {
+        top: 60%;
+        right: 20%;
+        background: var(--primary-color);
+        animation-delay: 2s;
+    }
+
+    .particle-3 {
+        bottom: 30%;
+        left: 50%;
+        background: var(--accent-color);
+        animation-delay: 4s;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Section Divider */
+    .section-divider {
+        border: none;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--primary-color), var(--accent-color), var(--primary-color), transparent);
+        opacity: 0.8;
+        box-shadow: 0 0 10px rgba(218, 41, 28, 0.5);
+    }
+
+    /* Features Section */
+    .features-section {
+        padding: 4rem 0;
+        background: var(--bg-light), var(--mcd-pattern);
+    }
+
+    .feature-card {
+        border: none;
+        border-radius: 25px;
+        box-shadow: 0 10px 40px rgba(218, 41, 28, 0.1);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--glass-border);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        transform: scaleX(0);
+        transition: transform 0.5s ease;
+    }
+
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px) rotateX(5deg);
+        box-shadow: 0 20px 60px rgba(218, 41, 28, 0.2);
+    }
+
+    .feature-icon {
+        font-size: 4.5rem;
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        transition: all 0.3s ease;
+        filter: drop-shadow(0 0 10px rgba(218, 41, 28, 0.5));
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.2) rotate(360deg);
+        filter: drop-shadow(0 0 20px rgba(218, 41, 28, 0.8));
+    }
+
+    .feature-title {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+        letter-spacing: 1px;
+    }
+
+    .feature-description {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: var(--text-light);
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.8s ease-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+        .row.g-4 > [class*="col-lg"] {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-section {
+            padding: 4rem 1.5rem;
+            margin: 0 -10px;
+            border-radius: 20px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+        }
+
+        .hero-logo {
+            max-width: 350px;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-buttons .btn {
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 1rem;
+        }
+
+        .features-section {
+            padding: 2rem 0;
+        }
+
+        .feature-card {
+            margin-bottom: 2rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .hero-title {
+            font-size: 3rem;
+        }
+
+        .hero-logo {
+            max-width: 280px;
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+        }
+
+        .feature-title {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+{% endblock %}

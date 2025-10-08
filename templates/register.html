@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}Register - QuickBite{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <section class="register-hero position-relative overflow-hidden">
+        <div class="register-bg-overlay"></div>
+        <div class="register-particles">
+            <div class="particle particle-1"></div>
+            <div class="particle particle-2"></div>
+            <div class="particle particle-3"></div>
+        </div>
+        <div class="register-card animate-slide-up">
+            <div class="card-body p-5">
+                <div class="text-center mb-4 animate-float">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/SJCET-LOGO.png/2117px-SJCET-LOGO.png" alt="SJCET Logo" class="register-logo">
+                </div>
+                <h2 class="register-title text-center mb-4">New Account Registration</h2>
+                <p class="register-subtitle text-center text-muted mb-4">Select your role and fill in your details. Approval is required for access.</p>
+                <form method="POST" action="{{ url_for('register') }}" id="registrationForm">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label register-label">Full Name:</label>
+                            <input type="text" id="name" name="name" class="form-control register-input" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label register-label">Email (SJCET):</label>
+                            <input type="email" id="email" name="email" class="form-control register-input" placeholder="e.g., username@sjcet.ac.in" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="password" class="form-label register-label">Password:</label>
+                            <input type="password" id="password" name="password" class="form-control register-input" placeholder="Create a strong password" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="confirm_password" class="form-label register-label">Confirm Password:</label>
+                            <input type="password" id="confirm_password" name="confirm_password" class="form-control register-input" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label register-label">Phone Number:</label>
+                            <input type="tel" id="phone" name="phone" class="form-control register-input" placeholder="e.g., +91 1234567890">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="role" class="form-label register-label">Registering As:</label>
+                            <select id="role" name="role" class="form-select register-select" required>
+                                <option value="user" selected>Student/Faculty (User)</option>
+                                <option value="staff">Canteen Staff (Vendor)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="user_fields" class="mt-4">
+                        <label for="department" class="form-label register-label">Department/Section:</label>
+                        <input type="text" id="department" name="department" class="form-control register-input" placeholder="e.g., CSE 3rd Year" required>
+                    </div>
+
+                    <div id="staff_fields" class="mt-4" style="display:none;">
+                        <label for="canteen_store" class="form-label register-label">Canteen/Store Affiliation:</label>
+                        <select id="canteen_store" name="canteen_store" class="form-select register-select">
+                            <option value="" disabled selected>-- Select Store --</option>
+                            {% for store in stores %}
+                                <option value="{{ store.name }}">{{ store.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <p class="text-warning small mt-2">If your store is not listed, contact the admin after registration.</p>
+                    </div>
+                    
+                    <p class="text-info small mt-4 register-note">* All new accounts require Admin approval before first login.</p>
+
+                    <button type="submit" class="btn btn-success w-100 register-btn mt-4">
+                        <i class="fas fa-user-plus me-2"></i> Register Account
+                    </button>
+                </form>
+                <p class="text-center mt-4 register-link">Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const roleSelect = document.getElementById('role');
+        const userFields = document.getElementById('user_fields');
+        const staffFields = document.getElementById('staff_fields');
+
+        roleSelect.addEventListener('change', function() {
+            if (this.value === 'user') {
+                userFields.style.display = 'block';
+                staffFields.style.display = 'none';
+                document.getElementById('department').required = true;
+                document.getElementById('canteen_store').required = false;
+            } else if (this.value === 'staff') {
+                userFields.style.display = 'none';
+                staffFields.style.display = 'block';
+                document.getElementById('department').required = false;
+                document.getElementById('canteen_store').required = true;
+            }
+        });
+    });
+</script>
+
+<style>
+    /* CSS Variables for McDonald's Theme - Red and Yellow Colors with Pattern Accents */
+    :root {
+        --primary-color: #DA291C; /* McDonald's Red */
+        --secondary-color: #D90000; /* Darker Red */
+        --accent-color: #FFC72C; /* McDonald's Yellow */
+        --dark-yellow: #FFBB00;
+        --glass-bg: rgba(255, 255, 255, 0.9); /* More opaque white for readability */
+        --glass-border: rgba(218, 41, 28, 0.2); /* Subtle red border */
+        --text-dark: #111827;
+        --text-light: #6B7280;
+        --bg-light: #FFF7ED; /* Light cream/yellow tint */
+        --bg-hero: linear-gradient(135deg, #FFFFFF 0%, #FFF7ED 50%, #FFFBEB 100%); /* Light yellow-white gradient */
+        --mcd-pattern: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 199, 44, 0.05) 10px, rgba(255, 199, 44, 0.05) 20px); /* Subtle yellow stripe pattern */
+    }
+
+    body {
+        background-color: var(--bg-light);
+        font-family: 'Orbitron', 'Arial', sans-serif; /* Futuristic font */
+        background-image: var(--mcd-pattern); /* Apply subtle McD-inspired stripe pattern */
+    }
+
+    /* Register Container */
+    .register-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+    }
+
+    /* Register Hero Styles */
+    .register-hero {
+        background: var(--bg-hero), var(--mcd-pattern);
+        border-radius: 0;
+        color: var(--text-dark);
+        padding: 3rem 2rem;
+        max-width: 800px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 60px rgba(218, 41, 28, 0.1);
+        border: 2px solid var(--primary-color);
+    }
+
+    .register-bg-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 80%, rgba(218, 41, 28, 0.2) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(255, 199, 44, 0.3) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+    .register-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 0;
+        position: relative;
+        z-index: 2;
+    }
+
+    .register-logo {
+        max-width: 300px;
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        filter: drop-shadow(0 0 20px rgba(255, 199, 44, 0.4));
+        animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { filter: drop-shadow(0 0 10px rgba(255, 199, 44, 0.3)); }
+        to { filter: drop-shadow(0 0 30px rgba(255, 199, 44, 0.6)); }
+    }
+
+    /* Particles */
+    .register-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: var(--accent-color);
+        border-radius: 50%;
+        animation: float 5s infinite linear;
+    }
+
+    .particle-1 {
+        top: 15%;
+        left: 15%;
+        animation-delay: 0s;
+    }
+
+    .particle-2 {
+        top: 70%;
+        right: 15%;
+        background: var(--primary-color);
+        animation-delay: 2s;
+    }
+
+    .particle-3 {
+        bottom: 25%;
+        left: 30%;
+        background: var(--accent-color);
+        animation-delay: 3.5s;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Register Elements */
+    .register-title {
+        font-size: 2.5rem;
+        font-weight: 900;
+        text-shadow: 0 0 15px rgba(218, 41, 28, 0.3);
+        letter-spacing: 1px;
+        color: var(--text-dark);
+    }
+
+    .register-subtitle {
+        font-size: 1.1rem;
+        color: var(--text-light) !important;
+        font-weight: 300;
+    }
+
+    .register-label {
+        color: var(--text-dark);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+
+    .register-input, .register-select {
+        border-radius: 15px;
+        border: 1px solid var(--glass-border);
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--text-dark);
+        padding: 1rem;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .register-input::placeholder {
+        color: var(--text-light);
+    }
+
+    .register-input:focus, .register-select:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 15px rgba(218, 41, 28, 0.3);
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--text-dark);
+        outline: none;
+    }
+
+    .register-select {
+        background-image: none; /* Remove default arrow for futuristic look */
+        appearance: none;
+        background: rgba(255, 255, 255, 0.8) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23111827' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.75rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+        padding-right: 3rem;
+        cursor: pointer;
+    }
+
+    .register-btn {
+        border-radius: 50px;
+        font-weight: 700;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 25px rgba(218, 41, 28, 0.3);
+        border: 2px solid var(--glass-border);
+        backdrop-filter: blur(10px);
+        background: rgba(218, 41, 28, 0.1);
+        color: var(--primary-color);
+        padding: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .register-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+        transition: left 0.5s;
+    }
+
+    .register-btn:hover::before {
+        left: 100%;
+    }
+
+    .register-btn:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 12px 35px rgba(218, 41, 28, 0.4);
+        background: rgba(218, 41, 28, 0.2);
+        color: var(--primary-color);
+    }
+
+    .register-note {
+        color: var(--text-light) !important;
+        font-weight: 400;
+    }
+
+    .text-warning {
+        color: var(--accent-color) !important;
+    }
+
+    .register-link {
+        color: var(--text-light);
+        font-size: 1rem;
+    }
+
+    .register-link a {
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .register-link a:hover {
+        color: var(--accent-color);
+        text-shadow: 0 0 10px var(--accent-color);
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.8s ease-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .register-hero {
+            padding: 2rem 1.5rem;
+            margin: 0 10px;
+            max-width: 90%;
+        }
+
+        .register-title {
+            font-size: 2rem;
+        }
+
+        .register-logo {
+            max-width: 250px;
+        }
+
+        .register-card .card-body {
+            padding: 3rem 2rem;
+        }
+
+        .row.g-3 > [class*="col-md"] {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .register-title {
+            font-size: 1.8rem;
+        }
+
+        .register-logo {
+            max-width: 200px;
+        }
+
+        .register-input, .register-select {
+            padding: 0.875rem;
+        }
+
+        .register-btn {
+            padding: 0.875rem;
+        }
+    }
+</style>
+{% endblock %}

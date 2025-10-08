@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Orders{% endblock %}
+
+{% block content %}
+<div class="container-main">
+    <div class="page-header">
+        <h1><i class="fas fa-clipboard-list"></i> Incoming Orders</h1>
+        <p class="text-muted mb-0">Process orders for **{{ orders[0].store_name if orders else 'Your Store' }}** and update their status.</p>
+    </div>
+
+    <div class="table-responsive">
+        {% if orders %}
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Customer</th>
+                    <th>Contact</th>
+                    <th>Instructions</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td><span class="fw-bold">{{ order.item_name }}</span> (₹{{ "%.2f" | format(order.total_price) }})</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>{{ order.user_name }}</td>
+                    <td>{{ order.phone or 'N/A' }}</td>
+                    <td style="max-width: 150px; font-size: 0.85em;">{{ order.special_instructions or 'N/A' }}</td>
+                    <td>
+                        <span class="badge text-white {{ 'status-received' if order.status == 'Received' else 'status-preparing' if order.status == 'Preparing' else 'status-finished' }}">
+                            {{ order.status }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                Update
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ url_for('update_order_status', order_id=order.id, status='Preparing') }}">Set to Preparing</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('update_order_status', order_id=order.id, status='Finished') }}">Set to Ready/Finished</a></li>
+                                <li><a class="dropdown-item" href="{{ url_for('update_order_status', order_id=order.id, status='Delivered') }}">Set to Delivered</a></li>
+                            </ul>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-success text-center" role="alert">
+            <i class="fas fa-check-circle"></i> Great job! No pending orders right now.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

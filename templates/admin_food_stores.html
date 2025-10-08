@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Food Stores{% endblock %}
+
+{% block content %}
+<div class="container-main">
+    <div class="page-header">
+        <h1><i class="fas fa-store"></i> Food Store Management</h1>
+        <p class="text-muted mb-0">Add, view, and manage the different canteens or food stores on campus.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header"><i class="fas fa-plus-circle"></i> Add New Store</div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('admin_food_stores') }}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Store Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description (Optional)</label>
+                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Add Store</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-clipboard-list"></i> Existing Stores ({{ stores|length }})</div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for store in stores %}
+                                <tr>
+                                    <td>{{ store.id }}</td>
+                                    <td><span class="fw-bold">{{ store.name }}</span></td>
+                                    <td>{{ store.description or 'N/A' }}</td>
+                                    <td>
+                                        <a href="{{ url_for('delete_store', store_id=store.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('WARNING: Deleting a store also affects staff affiliations and food items. Are you sure?');">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                                {% if not stores %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No food stores have been added yet.</td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

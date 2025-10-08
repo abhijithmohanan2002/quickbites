@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Categories{% endblock %}
+
+{% block content %}
+<div class="container-main">
+    <div class="page-header">
+        <h1><i class="fas fa-list"></i> Food Category Management</h1>
+        <p class="text-muted mb-0">Define the types of food available in the system (e.g., Snacks, Beverages, Indian, Chinese).</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header"><i class="fas fa-plus-circle"></i> Add New Category</div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('admin_categories') }}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Category Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Add Category</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-clipboard-list"></i> Existing Categories ({{ categories|length }})</div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for cat in categories %}
+                        <span class="badge bg-secondary p-3 shadow-sm" style="font-size: 1rem;">
+                            {{ cat.name }} <small class="text-light opacity-75">#{{ cat.id }}</small>
+                        </span>
+                        {% endfor %}
+                        {% if not categories %}
+                        <p class="text-muted w-100 text-center">No categories defined yet.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
